@@ -1654,6 +1654,50 @@ function DesktopHeroContent({ stageHeight }) {
 // Flowing continuously across 4 lines with NO breaking divs
 // ---------------------------------------------------------------------------
 export function EditorialStatementSection({ isMobile }) {
+  const aboutWordRefs = useRef([]);
+
+  useEffect(() => {
+    let frameId = null;
+
+    const updateWordColors = () => {
+      frameId = null;
+      const readingLine = window.innerHeight * 0.78;
+      const startColor = [184, 186, 197];
+      const endColor = [24, 30, 75];
+
+      aboutWordRefs.current.forEach((word) => {
+        if (!word) return;
+
+        const distance = readingLine - word.getBoundingClientRect().top;
+        const progress = Math.max(0, Math.min(1, distance / 100));
+        const color = startColor.map((start, index) =>
+          Math.round(start + (endColor[index] - start) * progress)
+        );
+
+        word.style.color = `rgb(${color.join(', ')})`;
+      });
+    };
+
+    const scheduleWordColorUpdate = () => {
+      if (frameId === null) {
+        frameId = window.requestAnimationFrame(updateWordColors);
+      }
+    };
+
+    scheduleWordColorUpdate();
+    window.addEventListener('scroll', scheduleWordColorUpdate, { passive: true });
+    window.addEventListener('resize', scheduleWordColorUpdate);
+
+    return () => {
+      window.removeEventListener('scroll', scheduleWordColorUpdate);
+      window.removeEventListener('resize', scheduleWordColorUpdate);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
+  }, []);
+
+  const aboutText = 'Hi, I’m Ijji Madhu Venkat — a software engineer who builds thoughtful, reliable digital experiences. I bring full-stack development, problem-solving, and clean code together to turn ideas into practical, user-friendly applications.';
+  let wordRefIndex = 0;
+
   return (
     <section
       id="editorial-statement"
@@ -1684,8 +1728,15 @@ export function EditorialStatementSection({ isMobile }) {
             display: 'flex',
             alignItems: 'center',
             gap: 12,
-            marginBottom: 24,
+            marginBottom: 30,
           }}>
+            <span style={{
+              fontFamily: "'Space Mono', monospace",
+              fontSize: 13,
+              fontWeight: 700,
+              letterSpacing: 2,
+              color: '#ea580c',
+            }}>01</span>
             <div style={{ width: 40, height: 2, backgroundColor: '#ea580c' }} />
             <span style={{
               fontFamily: "'Space Mono', monospace",
@@ -1694,37 +1745,35 @@ export function EditorialStatementSection({ isMobile }) {
               letterSpacing: 2,
               color: '#ea580c',
               textTransform: 'uppercase'
-            }}>About Me</span>
+            }}>About me</span>
           </div>
 
-          <h2 style={{
-            fontFamily: "'Space Mono', monospace",
-            fontSize: 'clamp(13px, 3vw, 16px)',
-            fontWeight: 700,
-            color: '#181e4b',
-            margin: '0 0 24px 0',
-            lineHeight: 1.5,
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em'
-          }}>
-            Software Engineer <span style={{ opacity: 0.4, margin: '0 8px' }}>•</span> React Native App Developer <span style={{ opacity: 0.4, margin: '0 8px' }}>•</span> MERN Developer
-          </h2>
-
-          <h3
+          <p
             style={{
               fontFamily: "'Spectral', serif",
-              fontSize: isMobile ? 'clamp(16px, 4vw, 20px)' : 'clamp(19px, 1.8vw, 24px)',
+              fontSize: isMobile ? 'clamp(24px, 6vw, 34px)' : 'clamp(28px, 3vw, 42px)',
               fontWeight: 500,
-              lineHeight: 1.6,
-              color: '#181e4b',
-              letterSpacing: -0.2,
-              margin: 0,
-              maxWidth: '100%',
+              lineHeight: 1.35,
+              margin: '0 0 40px',
+              maxWidth: 900,
               textAlign: 'left',
             }}
           >
-            I am a Software Engineer specializing in MERN Stack Development and full-stack web application development. I have a strong foundation in Data Structures and Algorithms (DSA) using Java and problem-solving. I have hands-on experience building AI-powered applications, REST APIs, and scalable web solutions. I am passionate about creating efficient, reliable, and user-friendly software that solves real-world problems.
-          </h3>
+            {aboutText.split(/(\s+)/).map((part, index) => {
+              if (/^\s+$/.test(part)) return part;
+
+              const refIndex = wordRefIndex++;
+              return (
+                <span
+                  key={index}
+                  ref={(element) => { aboutWordRefs.current[refIndex] = element; }}
+                  style={{ color: 'rgb(184, 186, 197)' }}
+                >
+                  {part}
+                </span>
+              );
+            })}
+          </p>
           
           {/* Education Details - Editorial Typography */}
           <div style={{
