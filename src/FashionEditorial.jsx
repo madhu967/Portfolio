@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useEffect, useRef, useState, useMemo } from 're
 import profilePic from './profilePic';
 import DriftHero from './DriftHero';
 import ClientLogos from './ClientLogos';
-import SettleDeck from './SettleDeck';
+import ServicesSection from './ServicesSection';
 import Orrery from './Orrery';
 import FullscreenCards from './FullscreenCards';
 import FolderArchive from './FolderArchive';
@@ -312,10 +312,7 @@ export default function FashionEditorial() {
         </ScrollReveal>
       </div>
 
-      {/* Settle: Pinned Scroll Deck Sequence (Services Provided) */}
-      {/* <div id="services">
-        <SettleDeck />
-      </div> */}
+      <ServicesSection />
 
       {/* Orrery Orbital Focus Gallery */}
       <div id="skills">
