@@ -13,12 +13,19 @@ export default function CustomCursor() {
   const [isViewing, setIsViewing] = useState(false);
   const [isMouseDown, setIsMouseDown] = useState(false);
   const [isHidden, setIsHidden] = useState(true); // Hidden until mouse moves
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => (
+    typeof window !== 'undefined' &&
+    window.matchMedia("(max-width: 768px), (pointer: coarse)").matches
+  ));
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setIsMobile(window.matchMedia("(max-width: 768px), (pointer: coarse)").matches);
-    }
+    const mediaQuery = window.matchMedia("(max-width: 768px), (pointer: coarse)");
+    const updateDeviceType = () => setIsMobile(mediaQuery.matches);
+
+    updateDeviceType();
+    mediaQuery.addEventListener('change', updateDeviceType);
+
+    return () => mediaQuery.removeEventListener('change', updateDeviceType);
   }, []);
 
   useEffect(() => {
