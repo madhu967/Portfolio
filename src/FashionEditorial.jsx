@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useEffect, useRef, useState, useMemo } from 'react';
 import profilePic from './profilePic';
 import DriftHero from './DriftHero';
+import ClientLogos from './ClientLogos';
 import SettleDeck from './SettleDeck';
 import Orrery from './Orrery';
 import FullscreenCards from './FullscreenCards';
@@ -301,6 +302,8 @@ export default function FashionEditorial() {
 
       {/* NEW DRIFT DESK HERO REPLACEMENT */}
       <DriftHero />
+
+      <ClientLogos />
 
       {/* Under Hero: Dedicated Continuous 4-Line Philosophy Section with Bouncing Scroll Down Arrow */}
       <div id="editorial-statement">
