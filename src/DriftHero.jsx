@@ -311,7 +311,7 @@ export default function DriftHero() {
           font-weight:400; letter-spacing:-.02rem; line-height:1;
           margin: 0;
         }
-        .dd-header p { font-size:.95rem; line-height:1.75; color:#5f5f5f; margin: 0; }
+        .dd-header p { font-size:1.25rem; line-height:1.75; color:#5f5f5f; margin: 0; }
 
         .dd-item { position:absolute; top:0; left:0; will-change:transform; }
         .dd-art {
@@ -495,7 +495,7 @@ export default function DriftHero() {
         <div className="dd-desk" ref={deskRef}>
           <div className="dd-header" ref={headerRef}>
             <h1>Ijji Madhu<br />Venkat</h1>
-            <p>Software Engineer crafting scalable web applications and seamless user experiences. Passionate about MERN stack, DSA, and clean code.</p>
+            <p>Software Engineer | Full Stack Developer</p>
             <div className="dd-hero-btns">
               <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="dd-hero-btn view-cv">View CV</a>
               <a href="/resume.pdf" download="Ijji_Madhu_Venkat_Resume.pdf" className="dd-hero-btn download-cv">Download CV</a>
