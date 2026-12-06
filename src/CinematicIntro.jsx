@@ -2,10 +2,28 @@ import React, { useState, useEffect } from 'react';
 
 export default function CinematicIntro({ onComplete }) {
   const [stage, setStage] = useState(0);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     // Lock background scrolling while intro plays
     document.body.style.overflow = 'hidden';
+
+    let frameId;
+    let animationStart;
+    const progressDuration = 1500;
+
+    const animateProgress = (timestamp) => {
+      if (animationStart === undefined) animationStart = timestamp;
+      const elapsed = timestamp - animationStart;
+      const easedProgress = Math.min(elapsed / progressDuration, 1);
+      setProgress(Math.round(easedProgress * 100));
+
+      if (easedProgress < 1) {
+        frameId = requestAnimationFrame(animateProgress);
+      }
+    };
+
+    frameId = requestAnimationFrame(animateProgress);
     
     // Stage 1: Reveal name (after a very short delay for "PORTFOLIO" to establish)
     const t1 = setTimeout(() => setStage(1), 500);
@@ -23,6 +41,7 @@ export default function CinematicIntro({ onComplete }) {
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      cancelAnimationFrame(frameId);
       document.body.style.overflow = '';
     };
   }, [onComplete]);
@@ -113,14 +132,41 @@ export default function CinematicIntro({ onComplete }) {
         }
 
         .ci-name-wrapper {
-          font-family: 'Oswald', sans-serif;
-          font-size: clamp(32px, 7vw, 110px);
-          font-weight: 800;
+          font-family: 'Spectral', serif;
+          font-size: clamp(32px, 6vw, 88px);
+          font-weight: 500;
           text-transform: uppercase;
-          letter-spacing: -0.02em;
+          letter-spacing: 0.015em;
           display: flex;
           flex-wrap: nowrap;
           white-space: nowrap;
+        }
+
+        .ci-progress {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          width: min(220px, 60vw);
+          margin-top: 16px;
+          color: #555848;
+          font-family: 'Space Mono', monospace;
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: .12em;
+        }
+
+        .ci-progress-track {
+          flex: 1;
+          height: 2px;
+          overflow: hidden;
+          background: rgba(19, 20, 15, .16);
+        }
+
+        .ci-progress-fill {
+          display: block;
+          height: 100%;
+          background: #c2502f;
+          transition: width 60ms linear;
         }
 
         .ci-char {
@@ -190,6 +236,13 @@ export default function CinematicIntro({ onComplete }) {
               </span>
             );
           })}
+        </div>
+        <div className="ci-progress" aria-label={`Loading ${progress}%`}>
+          <span>LOADING</span>
+          <span className="ci-progress-track" aria-hidden="true">
+            <span className="ci-progress-fill" style={{ width: `${progress}%` }} />
+          </span>
+          <span>{progress}%</span>
         </div>
       </div>
     </div>
