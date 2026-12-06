@@ -556,7 +556,9 @@ export default function FullscreenCards() {
                       cardRefs.current[index] = element;
                     }}
                     className="kex-scroll-card"
-                    style={style}
+                    data-cursor={card.isProject ? 'view' : undefined}
+                    style={{ ...style, pointerEvents: card.isProject ? 'auto' : undefined }}
+                    onClick={card.isProject ? () => { window.location.hash = `#/gallery/${index}`; } : undefined}
                   >
                     <div className="kex-card-inner">
                       <div className="kex-card-number">{card.number}</div>
@@ -572,6 +574,7 @@ export default function FullscreenCards() {
                           </h2>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', justifyContent: 'center', pointerEvents: 'auto' }}>
                             <button 
+                              data-cursor="view"
                               onClick={() => window.location.hash = `#/gallery/${index}`}
                               style={{ padding: '0.8rem 1.5rem', background: card.text, color: card.bg, border: 'none', cursor: 'pointer', fontFamily: "'Space Mono', monospace", fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'inline-flex', alignItems: 'center', gap: '8px', transition: 'background 0.3s' }}
                               onMouseEnter={(e) => e.currentTarget.style.background = '#ea580c'}
@@ -581,9 +584,11 @@ export default function FullscreenCards() {
                               View Detailed Project
                             </button>
                             <a 
+                              data-cursor="view"
                               href={card.github} 
                               target="_blank" 
                               rel="noopener noreferrer"
+                              onClick={(event) => event.stopPropagation()}
                               style={{ padding: '0.8rem 1.5rem', background: 'transparent', border: `1px solid ${card.muted}`, color: card.text, textDecoration: 'none', fontFamily: "'Space Mono', monospace", fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'inline-flex', alignItems: 'center', gap: '8px', transition: 'border-color 0.3s' }}
                               onMouseEnter={(e) => e.currentTarget.style.borderColor = card.text}
                               onMouseLeave={(e) => e.currentTarget.style.borderColor = card.muted}
@@ -593,9 +598,11 @@ export default function FullscreenCards() {
                             </a>
                             {card.demo !== "#" && (
                               <a 
+                                data-cursor="view"
                                 href={card.demo} 
                                 target="_blank" 
                                 rel="noopener noreferrer"
+                                onClick={(event) => event.stopPropagation()}
                                 style={{ padding: '0.8rem 1.5rem', background: 'transparent', border: `1px solid ${card.muted}`, color: card.text, textDecoration: 'none', fontFamily: "'Space Mono', monospace", fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'inline-flex', alignItems: 'center', gap: '8px', transition: 'border-color 0.3s' }}
                                 onMouseEnter={(e) => e.currentTarget.style.borderColor = card.text}
                                 onMouseLeave={(e) => e.currentTarget.style.borderColor = card.muted}
@@ -615,6 +622,7 @@ export default function FullscreenCards() {
                               {card.description}
                             </p>
                             <button 
+                              data-cursor="view"
                               className="kex-card-btn"
                               onClick={() => window.location.hash = `#/gallery/${index}`}
                             >
